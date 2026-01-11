@@ -1,0 +1,158 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+body {
+    background: radial-gradient(circle at top, #1b1b1b, #121212);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px;
+    color: white;
+}
+
+.cards {
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+    white-space: nowrap;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+.cards::-webkit-scrollbar {
+    height: 8px;
+}
+
+.cards::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+}
+
+.szene {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    padding: 20px 0;
+}
+
+#cardPile,
+#discardPile {
+    position: relative;
+    width: 120px;
+    height: 180px;
+    perspective: 1000px;
+}
+
+#cardPile img {
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.7);
+    transition: transform 0.2s;
+}
+
+#cardPile img:hover {
+    transform: translateY(-10px) rotateY(10deg);
+}
+
+.uno-card {
+    width: 120px;
+    height: 180px;
+    border-radius: 12px;
+    background: #fff;
+    padding: 8px;
+    box-sizing: border-box;
+    position: relative;
+    cursor: pointer;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.5);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.uno-card:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.6);
+}
+
+.uno-card::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border-radius: 10px;
+    background: var(--card-color);
+    z-index: 0;
+}
+
+.uno-card span {
+    position: absolute;
+    color: white;
+    font-weight: bold;
+    z-index: 1;
+    user-select: none;
+}
+
+.corner {
+    font-size: 20px;
+}
+
+.top-left {
+    top: 10px;
+    left: 10px;
+}
+
+.bottom-right {
+    bottom: 10px;
+    right: 10px;
+    transform: rotate(180deg);
+}
+
+.center {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 80px;
+    line-height: 1;
+}
+
+.red {
+    --card-color: #e10600;
+}
+
+.blue {
+    --card-color: #0057b8;
+}
+
+.green {
+    --card-color: #009e4f;
+}
+
+.yellow {
+    --card-color: #f6c400;
+}
+
+#botCards img {
+    width: 120px;
+    height: 180px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+
+.cards > * {
+    flex: 0 0 auto;
+}
+
+#discardPile .uno-card {
+    animation: popIn 0.2s ease forwards;
+}
+
+@keyframes popIn {
+    0% { transform: scale(0.5) rotate(-10deg); opacity: 0; }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
